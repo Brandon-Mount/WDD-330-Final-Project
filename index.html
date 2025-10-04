@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track workouts, meals, and fitness progress in one place. Fitness & Nutrition Tracker simplifies your health journey."
+    />
+    <title>Fitness & Nutrition Tracker</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="login.html" class="btn btn-outline-primary me-2">Log in</a>
+          <a href="dashboard.html" class="btn btn-primary"
+            >View demo dashboard</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="row align-items-center">
+        <div class="col-md-6">
+          <h2>Track workouts, meals, and progress in one place</h2>
+          <p class="lead">
+            A simple dashboard combining exercise logging and nutrition tracking
+            to help you reach your goals.
+          </p>
+          <p>
+            <a href="login.html" class="btn btn-lg btn-primary"
+              >Get started — it's free</a
+            >
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title">Quick demo</h3>
+              <p class="card-text">
+                Sample stats and recent activity. This is a static preview to
+                get you started.
+              </p>
+              <ul>
+                <li>Workouts this week: <strong>3</strong></li>
+                <li>Calories logged: <strong>5,200</strong></li>
+                <li>Goal: <strong>Lose 0.5 lb/week</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="my-5" />
+
+      <section aria-labelledby="features-heading">
+        <h3 id="features-heading">Core Features</h3>
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3">
+            <article class="feature card p-3 h-100">
+              <h4>Workout Logging</h4>
+              <p>
+                Record sets, reps, and weights; save history for progress
+                tracking.
+              </p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="feature card p-3 h-100">
+              <h4>Meal Logging</h4>
+              <p>
+                Log meals and automatically analyze nutrition (Nutritionix API
+                integration next week).
+              </p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="feature card p-3 h-100">
+              <h4>Exercise Search</h4>
+              <p>
+                Search exercises and filter by muscle group (ExerciseDB API
+                ready).
+              </p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="feature card p-3 h-100">
+              <h4>Progress</h4>
+              <p>
+                Graphs and analytics for tracking improvements over time
+                (stubbed).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container py-4 text-muted">
+      <small
+        >&copy; <span id="year"></span> Fitness & Nutrition Tracker — Built with
+        HTML, CSS, and Vanilla JS</small
+      >
+    </footer>
+
+    <script type="module">
+      // Small inline bootstrap-free JS to update copyright year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
