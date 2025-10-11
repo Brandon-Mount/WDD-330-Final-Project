@@ -217,3 +217,111 @@ footer {
     font-size: 1.5rem;
   }
 }
+
+/* Workout Logger Table */
+.workout-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.workout-table th,
+.workout-table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.workout-table th {
+  background: var(--primary);
+  color: #fff;
+}
+
+#workout-section {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#workout-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#workout-form input {
+  flex: 1 1 120px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+}
+
+#workout-form .btn {
+  flex: 0 0 auto;
+}
+
+.workout-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.workout-table th,
+.workout-table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.workout-table th {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===== NUTRITION SNAPSHOT CARD ===== */
+#nutritionSnap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Meal Logging Form */
+#meal-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+#meal-form input {
+  flex: 1 1 auto;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+}
+
+#meal-form .btn {
+  flex: 0 0 auto;
+}
+
+/* Meal cards in snapshot */
+#nutritionSnap .card {
+  background: #fefefe;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  #meal-form {
+    flex-direction: column;
+  }
+
+  #meal-form .btn {
+    width: 100%;
+  }
+}

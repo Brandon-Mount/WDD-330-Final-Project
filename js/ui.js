@@ -1,46 +1,52 @@
-// ui.js - Handles UI interactions for login and dashboard
+import { WorkoutLog } from "./workout.js";
+import { searchExercises } from "./exercise-api.js";
+import { fetchNutrition, renderMeals } from "./nutrition-api.js";
+import { MealLog } from "./meal.js";
+import * as dashboard from "./dashboard.js";
 
-import { Auth } from "./auth.js";
-const auth = new Auth();
+const workoutLog = new WorkoutLog();
+const mealLog = new MealLog();
 
-// Login / Register page logic
-document.addEventListener("DOMContentLoaded", () => {
-  const loginForm = document.getElementById("login-form");
-  const registerForm = document.getElementById("register-form");
+// Initial renders
+workoutLog.render("workout-history");
+renderMeals();
+dashboard.renderWelcome();
+dashboard.renderSummary();
+dashboard.renderRecentWorkout();
 
-  if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const username = e.target.username.value;
-      const password = e.target.password.value;
-      auth.login(username, password);
-    });
-  }
+// Workout form
+document.getElementById("workout-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  workoutLog.addWorkout(
+    form.exercise.value,
+    form.sets.value,
+    form.reps.value,
+    form.weight.value
+  );
+  form.reset();
+  workoutLog.render("workout-history");
+  dashboard.renderSummary();
+  dashboard.renderRecentWorkout();
+});
 
-  if (registerForm) {
-    registerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const username = e.target.username.value;
-      const password = e.target.password.value;
-      auth.register(username, password);
-    });
-  }
+// Exercise search
+document
+  .getElementById("exerciseSearchForm")
+  ?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const query = document.getElementById("exerciseQuery").value.trim();
+    if (query) searchExercises(query);
+  });
 
-  // Dashboard logic
-  const logoutBtn = document.getElementById("logout-btn");
-  if (logoutBtn) {
-    auth.checkAuth();
-    logoutBtn.addEventListener("click", () => auth.logout());
-
-    // Example dynamic content
-    const user = auth.getCurrentUser();
-    document.getElementById(
-      "welcome"
-    ).textContent = `Welcome, ${user.username}!`;
-
-    // Load Exercise API sample
-    import("./exercise-api.js").then((module) => {
-      module.loadExercises();
-    });
+// Meal form
+document.getElementById("meal-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const food = form.food.value.trim();
+  if (food) {
+    fetchNutrition(food);
+    form.reset();
+    setTimeout(() => dashboard.renderSummary(), 500); // small delay to update summary
   }
 });

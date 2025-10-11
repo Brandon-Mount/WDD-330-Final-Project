@@ -29,6 +29,7 @@
 
       <section class="row mt-4">
         <div class="col-lg-8">
+          <!-- Recent Workout Card -->
           <div class="card mb-3">
             <div class="card-body">
               <h2 class="h5">Recent Workout</h2>
@@ -36,7 +37,8 @@
             </div>
           </div>
 
-          <div class="card">
+          <!-- Exercise Search Card -->
+          <div class="card mb-3">
             <div class="card-body">
               <h2 class="h5">Exercise Search</h2>
               <p class="small text-muted">
@@ -49,6 +51,7 @@
                   type="search"
                   placeholder="e.g., push up"
                   aria-label="Search exercises"
+                  required
                 />
                 <button class="btn btn-outline-primary" type="submit">
                   Search
@@ -57,16 +60,56 @@
               <div id="exerciseResults" class="mt-3" aria-live="polite"></div>
             </div>
           </div>
+
+          <!-- Workout Logger Card -->
+          <div class="card mb-3" id="workout-section">
+            <div class="card-body">
+              <h2>Workout Logger</h2>
+              <form id="workout-form" class="d-flex flex-wrap gap-2 mb-3">
+                <input
+                  type="text"
+                  name="exercise"
+                  placeholder="Exercise Name"
+                  required
+                />
+                <input type="number" name="sets" placeholder="Sets" required />
+                <input type="number" name="reps" placeholder="Reps" required />
+                <input type="number" name="weight" placeholder="Weight (lbs)" />
+                <button type="submit" class="btn btn-primary">
+                  Add Workout
+                </button>
+              </form>
+
+              <div id="workout-history"></div>
+            </div>
+          </div>
         </div>
 
         <aside class="col-lg-4">
+          <!-- Nutrition Snapshot Card -->
           <div class="card mb-3">
             <div class="card-body">
               <h3 class="h6">Nutrition Snapshot</h3>
-              <p id="nutritionSnap">No meals logged yet.</p>
+              <div id="nutritionSnap">
+                <p class="text-muted">No meals logged yet.</p>
+              </div>
+              <!-- New Meal Logging Form -->
+              <form id="meal-form" class="mt-3 d-flex gap-2">
+                <input
+                  type="text"
+                  name="food"
+                  placeholder="Enter food (e.g., apple)"
+                  class="form-control"
+                  required
+                />
+                <button type="submit" class="btn btn-secondary">
+                  Log Meal
+                </button>
+              </form>
             </div>
           </div>
 
+          <!-- Quick Actions Card -->
           <div class="card">
             <div class="card-body">
               <h3 class="h6">Quick Actions</h3>
@@ -74,7 +117,6 @@
                 <a href="exercises.html" class="btn btn-outline-secondary"
                   >Browse Exercises</a
                 >
-                <a href="#" class="btn btn-outline-secondary">Log Meal</a>
               </div>
             </div>
           </div>
